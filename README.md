@@ -1,31 +1,38 @@
-# Student Management System
+Student Management System
 
-## About
-A Java-based Student Management System
-for managing student records.
+Project Description
 
-## Technologies
-- Java 17
-- Object-Oriented Programming
+The Student Management System is a Java-based application designed to manage student records efficiently.
+
+Features
+
+- Add student details
+- View student records
+- Manage student information
+- Search for students
+- Automated testing
+
+Technologies Used
+
+- Java
+- Object-Oriented Programming (OOP)
 - GitHub
 - GitHub Actions
 
-## Features
-1. Add Student
-2. View Students
-3. Search Student
-4. Update Student
-5. Delete Student
+Project Structure
 
-## Project Files
-- Main.java
-- Student.java
-- StudentManager.java
-- StudentManagerTest.java
+- "Main.java" – Main application
+- "Student.java" – Student details
+- "StudentManager.java" – Student management operations
+- "StudentManagerTest.java" – Automated tests
 
-## Testing
-Automated compilation and testing using
-GitHub Actions.
+How to Run
 
-## Author
-Jayamalar
+1. Clone this repository.
+2. Open the project in VS Code or any Java IDE.
+3. Compile the Java files.
+4. Run the Main class.
+
+Author
+
+Student Developer
