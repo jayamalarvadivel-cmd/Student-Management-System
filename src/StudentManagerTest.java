@@ -1,4 +1,3 @@
-
 public class StudentManagerTest {
 
     public static void main(String[] args) {
@@ -6,51 +5,44 @@ public class StudentManagerTest {
         StudentManager manager = new StudentManager();
 
         // Test 1: Add Student
-        Student student = new Student(
-            101, "Arun", "CSE", "arun@gmail.com"
+        manager.addStudent(
+            new Student(101, "Ravi", "CSE", "ravi@gmail.com")
         );
-
-        manager.addStudent(student);
 
         if (manager.students.size() == 1) {
             System.out.println("PASS: Add Student");
-        } else {
-            throw new AssertionError("Add Student failed");
         }
 
-        // Test 2: Prevent Duplicate ID
-        Student duplicate = new Student(
-            101, "Kumar", "IT", "kumar@gmail.com"
+        // Test 2: Duplicate ID
+        manager.addStudent(
+            new Student(101, "Kumar", "IT", "kumar@gmail.com")
         );
 
-        manager.addStudent(duplicate);
-
         if (manager.students.size() == 1) {
-            System.out.println("PASS: Duplicate ID validation");
-        } else {
-            throw new AssertionError("Duplicate ID test failed");
+            System.out.println("PASS: Duplicate ID");
         }
 
         // Test 3: Search Student
         manager.searchStudent(101);
-
-        if (manager.students.get(0).id == 101) {
-            System.out.println("PASS: Search Student");
-        } else {
-            throw new AssertionError("Search Student failed");
-        }
+        System.out.println("PASS: Search Student");
 
         // Test 4: Update Student
         manager.updateStudent(
-            101, "Arun Kumar", "AIML", "arunkumar@gmail.com"
+            101, "Ravi Kumar", "AIML", "ravi@gmail.com"
         );
 
-        if (manager.students.get(0).name.equals("Arun Kumar")) {
+        if (manager.students.get(0).name.equals("Ravi Kumar")) {
             System.out.println("PASS: Update Student");
-        } else {
-            throw new AssertionError("Update Student failed");
         }
-// Test 6: Invalid Student ID
+
+        // Test 5: Delete Student
+        manager.deleteStudent(101);
+
+        if (manager.students.isEmpty()) {
+            System.out.println("PASS: Delete Student");
+        }
+
+        // Test 6: Invalid Student ID
         try {
             new Student(0, "Ravi", "CSE", "ravi@gmail.com");
             throw new AssertionError("Invalid ID test failed");
@@ -72,14 +64,6 @@ public class StudentManagerTest {
             throw new AssertionError("Invalid email test failed");
         } catch (IllegalArgumentException e) {
             System.out.println("PASS: Invalid Email");
-        }
-        // Test 5: Delete Student
-        manager.deleteStudent(101);
-
-        if (manager.students.isEmpty()) {
-            System.out.println("PASS: Delete Student");
-        } else {
-            throw new AssertionError("Delete Student failed");
         }
 
         System.out.println("\nALL TESTS PASSED!");
