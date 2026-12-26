@@ -25,3 +25,6 @@ jobs:
         run: |
           mkdir -p out
           javac -d out src/*.java
+
+      - name: Run Student Manager Tests
+        run: java -cp out StudentManagerTest
