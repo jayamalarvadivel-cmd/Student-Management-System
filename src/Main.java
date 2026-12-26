@@ -7,7 +7,7 @@ public class Main {
         Scanner sc = new Scanner(System.in);
         StudentManager manager = new StudentManager();
 
-        int choice;
+        int choice = 0;
 
         do {
             System.out.println("\n===== STUDENT MANAGEMENT SYSTEM =====");
@@ -19,9 +19,9 @@ public class Main {
             System.out.println("6. Exit");
             System.out.print("Enter your choice: ");
 
-            choice = Integer.parseInt(sc.nextLine());
-
             try {
+                choice = Integer.parseInt(sc.nextLine());
+
                 switch (choice) {
 
                     case 1:
