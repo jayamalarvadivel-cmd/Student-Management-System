@@ -50,7 +50,29 @@ public class StudentManagerTest {
         } else {
             throw new AssertionError("Update Student failed");
         }
+// Test 6: Invalid Student ID
+        try {
+            new Student(0, "Ravi", "CSE", "ravi@gmail.com");
+            throw new AssertionError("Invalid ID test failed");
+        } catch (IllegalArgumentException e) {
+            System.out.println("PASS: Invalid Student ID");
+        }
 
+        // Test 7: Empty Student Name
+        try {
+            new Student(102, "", "CSE", "ravi@gmail.com");
+            throw new AssertionError("Empty name test failed");
+        } catch (IllegalArgumentException e) {
+            System.out.println("PASS: Empty Student Name");
+        }
+
+        // Test 8: Invalid Email
+        try {
+            new Student(103, "Ravi", "CSE", "invalid-email");
+            throw new AssertionError("Invalid email test failed");
+        } catch (IllegalArgumentException e) {
+            System.out.println("PASS: Invalid Email");
+        }
         // Test 5: Delete Student
         manager.deleteStudent(101);
 
