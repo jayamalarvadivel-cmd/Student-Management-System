@@ -19,7 +19,8 @@ public class Student {
             );
         }
 
-        if (department == null || department.trim().isEmpty()) {
+        if (department == null ||
+            department.trim().isEmpty()) {
             throw new IllegalArgumentException(
                 "Department cannot be empty"
             );
@@ -43,5 +44,6 @@ public class Student {
         System.out.println("Name: " + name);
         System.out.println("Department: " + department);
         System.out.println("Email: " + email);
+        System.out.println("----------------------");
     }
 }
